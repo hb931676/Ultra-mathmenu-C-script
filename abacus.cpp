@@ -1,19 +1,10 @@
 #include <iostream>
 #include <cstdlib>
-#ifdef __unix__
-	#define OS_UNIX /* Define if the operating system is unix based (basically just Linux) */
-	#include <unistd.h>
-#endif
-
-#ifdef _WIN32
-	#define OS_WIN32 /* Define if the operating system is windows based */
-	#include <windows.h>
-#endif
 
 typedef unsigned u_int16; // Regular Unsigned number
 typedef unsigned long long u_int64; // VERY large Unsigned number
 
-/* ASCII art for the abacus! 
+/* ASCII art for the abacus!
     Defined at the bottom of the program!
 */
 
@@ -24,13 +15,13 @@ void createTable();
 int main() {
     char line  = ' '; // The line the user wants to change
     char incordec = ' '; // The way the user wants to change the line
-    u_int64 total  =   0; // The total of the 
+    u_int64 total  =   0; // The total of the
 
     createTable();
 
-    /* Using unsigned because it doesn't let values be negative! */ 
-    u_int16 ones = 0; // The ones line 
-    u_int16 tens = 0; // The tens line 
+    /* Using unsigned because it doesn't let values be negative! */
+    u_int16 ones = 0; // The ones line
+    u_int16 tens = 0; // The tens line
     u_int16 hund = 0; // The hundreds line
     u_int16 thou = 0; // The thousands line
     u_int16 mill = 0; // The millions line
@@ -45,7 +36,7 @@ int main() {
         std::cout << "Do you want to increment or decrement the value chosen (i, d): ";
         std::cin >>  incordec;
 
-        incordec = tolower(incordec);
+        incordec = std::tolower(incordec);
 
         switch(line) {
             case 'o':
@@ -67,7 +58,7 @@ int main() {
                 else if (incordec == 'd' && tens > 0)
                     tens--;
                 break;
-                
+
                 if (ones > 9) {
                     tens = 0;
                     hund++;
@@ -119,13 +110,13 @@ int main() {
             default:
                 std::cout << "Invalid option, Please re-enter!\n";
         }
-        std::cout << "\033[2J";
+        system("cls");
         createTable();
         std::cout << "(O-ones, T-tens, H-hundreds, F-thousands, X-Ten thousands, V-Hundred thousands, M-millions, B-billions, Q-quit)\n--> ";
         std::cin >> line;
         total = ones + (tens * 10) + (hund * 100) + (thou * 1000) + (mill * 1000000) + (bill * 1000000000);
     }
-    system("pause");
+    std::cin.get();
     return 0;
 }
 

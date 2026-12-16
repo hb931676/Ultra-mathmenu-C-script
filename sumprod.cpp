@@ -1,17 +1,8 @@
 #include <iostream>
 #include <cstdlib>
 #include <vector>
-#ifdef __unix__
-	#define OS_UNIX /* Define if the operating system is unix based (basically just Linux) */
-	#include <unistd.h>
-#endif
 
-#ifdef _WIN32
-	#define OS_WIN32 /* Define if the operating system is windows based */
-	#include <windows.h>
-#endif
-
-/* Summation function 
+/* Summation function
     __5__
    |
     >     n
@@ -45,13 +36,10 @@ long double product(size_t k, size_t n) {
 }
 
 int main() {
-    // Infinity Constant (not really infinity)
-    const size_t INF = 18446744073709551615;
-
-    // Non-Constant variables
+    // Mutatible variables
 
     char choice     = ' ';
-    int count       =   0; /* The 'k' value in the summation and product functions. */ 
+    int count       =   0; /* The 'k' value in the summation and product functions. */
     int start       =   0; /* The 'n' value in the summation and product functions.*/
     std::cout << "What do you want to do first? (Q-quit, S-sum, P-prod)\n--> ";
     std::cin >> choice;
@@ -81,5 +69,6 @@ int main() {
         choice = tolower(choice);
     } while(choice != 'q');
 
+    std::cin.get();
     return 0;
 }

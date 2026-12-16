@@ -2,14 +2,6 @@
 #include <cmath>
 #include <vector>
 
-#ifdef __unix__
-	#define OS_UNIX /* Define if the operating system is unix based (basically just Linux) */
-#endif
-
-#ifdef _WIN32
-	#define OS_WIN32 /* Define if the operating system is windows based */
-#endif
-
 int main() {
     int rooted        =   0; // The number being selected to be rooted
     int root          =   0; // EX) root\/rooted
@@ -26,7 +18,7 @@ int main() {
     do {
         value = std::pow(rooted, 1.0/root);
 
-        std::cout << "The value calculated was value!\nDo you want to save that value for later\n(y for yes, n for no, q to quit): ";
+        std::cout << "The value calculated was " << value << "!\nDo you want to save that value for later?\n(y for yes, n for no, q to quit): ";
         std::cin >> yesno;
 
         yesno = std::tolower(yesno);
@@ -50,13 +42,7 @@ int main() {
 
     } while(rooted > 0 || root > 0 || yesno != 'q');
 
-    #ifdef OS_WIN32
-        system("pause");
-    #endif
-
-    #ifdef OS_UNIX 
-        std::cin.get();
-    #endif 
+    std::cin.get();
 
     return 0;
 }
