@@ -5,9 +5,7 @@
 int main() {
     int rooted        =   0; // The number being selected to be rooted
     int root          =   0; // EX) root\/rooted
-    char yesno        = ' '; // Yes or No to the saving the number question
     long double value =   0; // The value being presented from the root
-    std::vector<long double> history = {}; // The history of roots
 
     std::cout << "Enter a number to be rooted (-1 to quit): ";
     std::cin >> rooted;
@@ -18,29 +16,22 @@ int main() {
     do {
         value = std::pow(rooted, 1.0/root);
 
-        std::cout << "The value calculated was " << value << "!\nDo you want to save that value for later?\n(y for yes, n for no, q to quit): ";
-        std::cin >> yesno;
-
-        yesno = std::tolower(yesno);
-
-        if(yesno == 'y') {
-            std::cout << "Saving value!\n";
-            history.push_back(value);
-            value = 0;
-        }else if (yesno == 'n') {
-            std::cout << "Not saving value!\n";
-        }else if (yesno == 'q') {
-            std::cout << "Quitting the program!\n";
-            break;
-        }
+        std::cout << "The value calculated was " << value << "!\n";
 
         std::cout << "Enter a number to be rooted (-1 to quit): ";
         std::cin >> rooted;
 
+        if(rooted == -1)
+            break;
+
         std::cout << "Enter a number to root the rooted (-1 to quit): ";
         std::cin >> root;
 
-    } while(rooted > 0 || root > 0 || yesno != 'q');
+        if(root == -1)
+            break;
+
+
+    } while(rooted != -1 || root != -1);
 
     std::cin.get();
 

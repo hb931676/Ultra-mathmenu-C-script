@@ -33,6 +33,7 @@ int main() {
 		std::cin >> option;
 	}
 	while(option != -1) {
+        system("cls");
 		switch(option) {
 			case 1:
 				std::cout << "Input the mass then the acceleration: ";

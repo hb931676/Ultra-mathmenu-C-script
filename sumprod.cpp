@@ -13,7 +13,7 @@
 
 long double summation(size_t k, size_t n) {
     long double sum = 0.0;
-    for(size_t i = n; i < k; i++)
+    for(size_t i = n; i <= k; i++)
         sum += i;
     return sum;
 }
@@ -30,7 +30,7 @@ long double summation(size_t k, size_t n) {
 
 long double product(size_t k, size_t n) {
     long double prod = 1.0;
-    for (size_t i = n; i < k; i++)
+    for (size_t i = n; i <= k; i++)
         prod *= i;
     return prod;
 }
@@ -41,6 +41,7 @@ int main() {
     char choice     = ' ';
     int count       =   0; /* The 'k' value in the summation and product functions. */
     int start       =   0; /* The 'n' value in the summation and product functions.*/
+    char dummy      = ' '; /* Dummy Variable */
     std::cout << "What do you want to do first? (Q-quit, S-sum, P-prod)\n--> ";
     std::cin >> choice;
 
@@ -50,19 +51,22 @@ int main() {
         switch (choice) {
             case 's':
                 std::cout << "Please enter the total counter and the n value! (k, n): ";
-                std::cin >> count >> start;
+                std::cin >> count >> dummy >> start;
                 std::cout << summation(count, start) << '\n';
                 break;
             case 'p':
                 std::cout << "Please enter the total counter and the n value! (k, n): ";
-                std::cin >> count >> start;
+                std::cin >> count >> dummy >> start;
                 std::cout << product(count, start) << '\n';
                 break;
+            case 'q':
+                return 0;
             default:
                 std::cout << "Invalid option!\nPlease re-enter: ";
                 std::cin >> choice;
                 choice = tolower(choice);
         }
+
         /* Get new input */
         std::cout << "What do you want to do first? (Q-quit, S-sum, P-prod\n--> ";
         std::cin >> choice;

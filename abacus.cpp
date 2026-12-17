@@ -24,15 +24,29 @@ int main() {
     u_int16 tens = 0; // The tens line
     u_int16 hund = 0; // The hundreds line
     u_int16 thou = 0; // The thousands line
+    u_int16 xtho = 0; // The ten thousands line
+    u_int16 vtho = 0; // The hundred thousands line
     u_int16 mill = 0; // The millions line
-    u_int16 bill = 0; // The billions line
 
-    std::cout << "(O-ones, T-tens, H-hundreds, F-thousands, X-Ten thousands, V-Hundred thousands, M-millions, B-billions, Q-quit)\n--> ";
+
+    std::cout << "(O-ones, T-tens, H-hundreds, F-thousands, X-Ten thousands, V-Hundred thousands, M-millions, Q-quit)\n--> ";
     std::cin >> line;
 
     line = tolower(line);
+
+    while (line != 'o' && line != 't' && line != 'h' && line != 'f' && line != 'x' && line != 'v' && line != 'm') {
+        std::cout << "Invalid input!\nPlease re-enter: ";
+        std::cin >> line;
+        line = tolower(line);
+    }
+
 	/* Main while loop! */
     while (line != 'q') {
+        while (line != 'o' && line != 't' && line != 'h' && line != 'f' && line != 'x' && line != 'v' && line != 'm') {
+            std::cout << "Invalid input!\nPlease re-enter: ";
+            std::cin >> line;
+            line = tolower(line);
+        }
         std::cout << "Do you want to increment or decrement the value chosen (i, d): ";
         std::cin >>  incordec;
 
@@ -59,7 +73,7 @@ int main() {
                     tens--;
                 break;
 
-                if (ones > 9) {
+                if (tens > 9) {
                     tens = 0;
                     hund++;
                 }
@@ -71,50 +85,61 @@ int main() {
                     hund--;
                 break;
 
-                if (ones > 9) {
+                if (hund > 9) {
                     hund = 0;
                     thou++;
                 }
 
-                case 'f':
+            case 'f':
                 if (incordec == 'i')
                     thou++;
                 else if (incordec == 'd' && thou > 0)
                     thou--;
                 break;
 
-                if (ones > 9) {
+                if (thou > 9) {
                     thou = 0;
+                    xtho++;
+                }
+            case 'x':
+                if (incordec == 'i')
+                    xtho++;
+                else if (incordec == 'd' && xtho > 0)
+                    xtho--;
+
+                if (xtho > 9) {
+                    xtho = 0;
+                    vtho++;
+                }
+
+                break;
+            case 'v':
+                if (incordec == 'i')
+                    vtho++;
+                else if (incordec == 'd' && vtho > 0)
+                    vtho--;
+
+                if (vtho > 9) {
+                    vtho = 0;
                     mill++;
                 }
 
+                break;
             case 'm':
-                if (incordec == 'i')
+                if (incordec == 'i' && mill < 9)
                     mill++;
                 else if (incordec == 'd' && mill > 0)
                     mill--;
                 break;
-
-                if (mill > 9) {
-                    mill = 0;
-                    bill++;
-                }
-
-            case 'b':
-                if (incordec == 'i' < 9)
-                    bill++;
-                else if (incordec == 'd' && bill > 0)
-                    bill--;
-                break;
-
             default:
                 std::cout << "Invalid option, Please re-enter!\n";
         }
         system("cls");
+        total = ones + (tens * 10) + (hund * 100) + (thou * 1000) + (xtho * 10000) + (vtho * 100000) + (mill * 1000000);
         createTable();
-        std::cout << "(O-ones, T-tens, H-hundreds, F-thousands, X-Ten thousands, V-Hundred thousands, M-millions, B-billions, Q-quit)\n--> ";
+        std::cout << "Number: " << total << '\n';
+        std::cout << "(O-ones, T-tens, H-hundreds, F-thousands, X-Ten thousands, V-Hundred thousands, M-millions, Q-quit)\n--> ";
         std::cin >> line;
-        total = ones + (tens * 10) + (hund * 100) + (thou * 1000) + (mill * 1000000) + (bill * 1000000000);
     }
     std::cin.get();
     return 0;
