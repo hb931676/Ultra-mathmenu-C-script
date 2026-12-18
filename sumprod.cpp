@@ -11,8 +11,10 @@
 
 */
 
-long double summation(size_t k, size_t n) {
+long double summation(long long k, long long n) {
     long double sum = 0.0;
+    if (k < 0) 
+        return 0;
     for(size_t i = n; i <= k; i++)
         sum += i;
     return sum;
@@ -28,8 +30,10 @@ long double summation(size_t k, size_t n) {
 
 */
 
-long double product(size_t k, size_t n) {
+long double product(long long k, long long n) {
     long double prod = 1.0;
+    if (k < 0)
+        return 1;
     for (size_t i = n; i <= k; i++)
         prod *= i;
     return prod;
